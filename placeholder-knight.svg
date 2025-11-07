@@ -1,0 +1,8 @@
+<svg width="500" height="500" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="500" height="500" fill="transparent"/>
+    <path d="M250 100L350 200L250 300L150 200L250 100Z" stroke="rgba(255,255,255,0.3)" stroke-width="3" fill="none"/>
+    <circle cx="250" cy="200" r="30" fill="rgba(255,255,255,0.3)"/>
+    <path d="M150 350L250 400L350 350" stroke="rgba(255,255,255,0.3)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M200 250L250 200L300 250" stroke="rgba(255,255,255,0.3)" stroke-width="2" fill="none"/>
+</svg>
+
