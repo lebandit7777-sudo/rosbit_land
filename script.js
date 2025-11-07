@@ -52,5 +52,100 @@ document.addEventListener('DOMContentLoaded', () => {
         section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
         observer.observe(section);
     });
+
+    // Position modal window using fixed positioning
+    const navLinkUsers = document.querySelector('.nav-link-users');
+    const navModal = document.querySelector('.nav-modal');
+    const navLinkWrapper = document.querySelector('.nav-link-wrapper');
+
+    if (navLinkUsers && navModal && navLinkWrapper) {
+        // Move modal to body to avoid stacking context issues
+        document.body.appendChild(navModal);
+
+        function updateModalPosition() {
+            const rect = navLinkWrapper.getBoundingClientRect();
+            navModal.style.top = (rect.bottom + 10) + 'px';
+            navModal.style.left = rect.left + 'px';
+        }
+
+        function showModal() {
+            updateModalPosition();
+            navModal.classList.add('show');
+            navModal.style.zIndex = '99999';
+        }
+
+        function hideModal() {
+            navModal.classList.remove('show');
+        }
+
+        navLinkWrapper.addEventListener('mouseenter', showModal);
+        navLinkWrapper.addEventListener('mouseleave', () => {
+            // Delay hiding to allow mouse to move to modal
+            setTimeout(() => {
+                if (!navModal.matches(':hover') && !navLinkWrapper.matches(':hover')) {
+                    hideModal();
+                }
+            }, 100);
+        });
+
+        navModal.addEventListener('mouseenter', () => {
+            updateModalPosition();
+            navModal.classList.add('show');
+        });
+
+        navModal.addEventListener('mouseleave', hideModal);
+
+        window.addEventListener('resize', () => {
+            if (navModal.classList.contains('show')) {
+                updateModalPosition();
+            }
+        });
+
+        window.addEventListener('scroll', () => {
+            if (navModal.classList.contains('show')) {
+                updateModalPosition();
+            }
+        });
+
+        // Change image on button click with smooth transition
+        const modalButtons = navModal.querySelectorAll('.nav-modal-btn');
+        const modalImage = navModal.querySelector('.nav-modal-img');
+        const defaultImageSrc = 'img/nobank.png';
+        const qrPayImageSrc = 'img/QRPay.png';
+        const inhouseImageSrc = 'img/inhouse.png';
+        let currentImage = defaultImageSrc;
+        
+        function changeImage(newSrc, newAlt) {
+            if (modalImage) {
+                // Fade out
+                modalImage.classList.add('fade-out');
+                
+                setTimeout(() => {
+                    // Change image
+                    modalImage.src = newSrc;
+                    modalImage.alt = newAlt;
+                    currentImage = newSrc;
+                    
+                    // Fade in
+                    modalImage.classList.remove('fade-out');
+                    modalImage.classList.add('fade-in');
+                }, 200);
+            }
+        }
+        
+        if (modalButtons.length > 0 && modalImage) {
+            // First button - QR Pay
+            modalButtons[0].addEventListener('click', () => {
+                changeImage(qrPayImageSrc, 'QR Pay');
+            });
+            
+            // Second button - Inhouse
+            if (modalButtons[1]) {
+                modalButtons[1].addEventListener('click', () => {
+                    changeImage(inhouseImageSrc, 'Inhouse');
+                });
+            }
+        }
+    }
 });
 

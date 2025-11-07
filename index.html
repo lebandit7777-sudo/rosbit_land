@@ -23,12 +23,30 @@
                         <img src="img/rosbit.svg" alt="RosBit Logo" class="logo-img">
                     </div>
                     <nav class="nav">
-                        <a href="#" class="nav-link">
-                            Для пользователей
-                            <svg class="chevron-icon" width="12" height="8" viewBox="0 0 12 8" fill="none">
-                                <path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                        </a>
+                        <div class="nav-link-wrapper">
+                            <a href="#" class="nav-link nav-link-users">
+                                Для пользователей
+                                <svg class="chevron-icon" width="12" height="8" viewBox="0 0 12 8" fill="none">
+                                    <path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                            <!-- Modal Menu -->
+                            <div class="nav-modal" id="navModal">
+                                <div class="nav-modal-content">
+                                    <div class="nav-modal-buttons">
+                                        <h3 class="nav-modal-title">Какие услуги мы поставляем</h3>
+                                        <button class="nav-modal-btn">QR-Оплата в USDT</button>
+                                        <button class="nav-modal-btn">Инхаус переводы</button>
+                                        <button class="nav-modal-btn">Операции с USDT</button>
+                                        <button class="nav-modal-btn">Инвестиции</button>
+                                        <button class="nav-modal-btn">Обмен</button>
+                                    </div>
+                                    <div class="nav-modal-image">
+                                        <img src="img/nobank.png" alt="No Bank" class="nav-modal-img">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                         <a href="#" class="nav-link">
                             Для бизнеса
                             <svg class="chevron-icon" width="12" height="8" viewBox="0 0 12 8" fill="none">
@@ -132,21 +150,27 @@
             <h2 class="section-title-center">Заплатить криптой - дело пары минут</h2>
             <div class="steps-grid">
                 <div class="step-card">
-                    <div class="step-number">1</div>
+                    <div class="step-number-card">
+                        <div class="step-number">1</div>
+                    </div>
                     <h3 class="step-title">Регистрируйся онлайн</h3>
                     <p class="step-text">
                         Для регистрации в @rosbit_wallet_bot достаточно иметь аккаунт в Telegram. У вас сразу будет доступен кошелек РосБит
                     </p>
                 </div>
                 <div class="step-card">
-                    <div class="step-number">2</div>
+                    <div class="step-number-card">
+                        <div class="step-number">2</div>
+                    </div>
                     <h3 class="step-title">Пополняйте USDT (TRC/TON) откуда угодно</h3>
                     <p class="step-text">
                         Будь это выигрыш, заработок на Фрилансе, вывод с любимого сайта или просто перевод с другого кошелька/биржи
                     </p>
                 </div>
                 <div class="step-card">
-                    <div class="step-number">3</div>
+                    <div class="step-number-card">
+                        <div class="step-number">3</div>
+                    </div>
                     <h3 class="step-title">Платите за что хотите</h3>
                     <p class="step-text">
                         Оплачивайте QR-коды СБП или ПлатиQR прямо в приложении РосБит или переводите деньги друзьям/коллегам, а может просто обменяйте их на рубли через функцию обмена.
@@ -167,42 +191,9 @@
                     </p>
                 </div>
                 <div class="notifications">
-                    <div class="notification-card">
-                        <div class="notification-header">
-                            <div class="notification-icon notification-icon-green">
-                                <img src="placeholder-sbank-icon.svg" alt="S-Bank" class="bank-icon">
-                            </div>
-                            <div class="notification-info">
-                                <div class="notification-bank">S-Bank</div>
-                                <div class="notification-time">13:08 AM</div>
-                            </div>
-                        </div>
-                        <p class="notification-text">Ваш счет заблокирован в связи с процедурой 16103</p>
-                    </div>
-                    <div class="notification-card">
-                        <div class="notification-header">
-                            <div class="notification-icon notification-icon-blue">
-                                <img src="placeholder-vbank-icon.svg" alt="V-Bank" class="bank-icon">
-                            </div>
-                            <div class="notification-info">
-                                <div class="notification-bank">V-Bank</div>
-                                <div class="notification-time">03:18 AM</div>
-                            </div>
-                        </div>
-                        <p class="notification-text">Ваш счет заблокирован в связи с процедурой 115ФЗ</p>
-                    </div>
-                    <div class="notification-card">
-                        <div class="notification-header">
-                            <div class="notification-icon notification-icon-yellow">
-                                <img src="placeholder-tbank-icon.svg" alt="T-Bank" class="bank-icon">
-                            </div>
-                            <div class="notification-info">
-                                <div class="notification-bank">T-Bank</div>
-                                <div class="notification-time">01:38 AM</div>
-                            </div>
-                        </div>
-                        <p class="notification-text">Ваш счет заблокирован в связи с процедурой 11503</p>
-                    </div>
+                    <img src="img/notysber.png" alt="S-Bank Notification" class="notification-image notification-image-1">
+                    <img src="img/notyvtb.png" alt="V-Bank Notification" class="notification-image notification-image-2">
+                    <img src="img/notytbank.png" alt="T-Bank Notification" class="notification-image notification-image-3">
                 </div>
             </div>
         </div>
